@@ -16,5 +16,11 @@ export default defineConfig({
 		setupFiles: ['src/test-setup.mjs'],
 		include: ['src/**/*.spec.ts'],
 		reporters: ['default'],
+		coverage: {
+			provider: 'v8',
+			include: ['src/app/**/*.ts'],
+			exclude: ['src/app/**/*.spec.ts', 'src/app/**/index.ts'],
+			reporter: ['text', 'text-summary'],
+		},
 	},
 })
