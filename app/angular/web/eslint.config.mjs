@@ -3,6 +3,7 @@ import tsparser from '@typescript-eslint/parser'
 import angular from '@angular-eslint/eslint-plugin'
 import angularTemplate from '@angular-eslint/eslint-plugin-template'
 import angularTemplateParser from '@angular-eslint/template-parser'
+import stylistic from '@stylistic/eslint-plugin'
 
 export default [
 	{
@@ -16,6 +17,7 @@ export default [
 		plugins: {
 			'@typescript-eslint': tseslint,
 			'@angular-eslint': angular,
+			'@stylistic': stylistic,
 		},
 		rules: {
 			...tseslint.configs.recommended.rules,
@@ -37,6 +39,25 @@ export default [
 					style: 'camelCase',
 				},
 			],
+
+			// Formatting — @stylistic handles TS formatting (Prettier excluded from .ts)
+			'@stylistic/brace-style': ['error', 'allman', { allowSingleLine: true }],
+			'@stylistic/indent': ['error', 'tab'],
+			'@stylistic/semi': ['error', 'never'],
+			'@stylistic/quotes': ['error', 'single', { avoidEscape: true }],
+			'@stylistic/comma-dangle': ['error', 'always-multiline'],
+			'@stylistic/space-before-function-paren': ['error', 'never'],
+			'@stylistic/object-curly-spacing': ['error', 'always'],
+			'@stylistic/array-bracket-spacing': ['error', 'never'],
+			'@stylistic/keyword-spacing': ['error', { before: true, after: true }],
+			'@stylistic/space-infix-ops': 'error',
+			'@stylistic/no-trailing-spaces': 'error',
+			'@stylistic/eol-last': ['error', 'always'],
+			'@stylistic/no-multiple-empty-lines': ['error', { max: 1 }],
+			'@stylistic/comma-spacing': ['error', { before: false, after: true }],
+			'@stylistic/space-before-blocks': 'off',
+			'@stylistic/function-call-spacing': ['error', 'never'],
+			'@stylistic/type-annotation-spacing': 'error',
 		},
 	},
 	{
